@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JFIF Converter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <h1 class="title">JFIF Converter</h1>
+        <p class="tagline">
+          Convert images in your browser session — nothing is stored on the server. Supports PNG, JPG,
+          GIF, WebP, ICO, HEIC, and more.
+        </p>
+      </header>
+
+      <main class="panel">
+        <div
+          id="dropzone"
+          class="dropzone"
+          tabindex="0"
+          role="button"
+          aria-label="Drop images or click to choose"
+        >
+          <input id="file-input" type="file" accept="image/*,.heic,.heif" multiple hidden />
+          <div class="dropzone-inner">
+            <div id="dropzone-empty" class="dropzone-empty">
+              <span class="dropzone-icon" aria-hidden="true">↗</span>
+              <p class="dropzone-text">
+                <strong>Drop images here</strong> or click to browse — multiple files allowed
+              </p>
+            </div>
+            <div id="preview-area" class="preview-area" hidden>
+              <div id="preview-grid" class="preview-grid"></div>
+              <p id="file-summary" class="file-summary"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <label class="field">
+            <span class="label">Convert to</span>
+            <select id="format" class="select">
+              <option value="png">PNG</option>
+              <option value="jpeg">JPEG</option>
+              <option value="jfif">JFIF</option>
+              <option value="webp">WebP</option>
+              <option value="gif">GIF</option>
+              <option value="ico">ICO</option>
+              <option value="heic">HEIC</option>
+              <option value="bmp">BMP</option>
+              <option value="tiff">TIFF</option>
+            </select>
+          </label>
+
+          <div class="row">
+            <label class="field grow">
+              <span class="label">Max width (px, optional)</span>
+              <input id="width" class="input" type="number" min="1" max="16384" placeholder="Original" />
+            </label>
+            <label class="field grow">
+              <span class="label">Max height (px, optional)</span>
+              <input id="height" class="input" type="number" min="1" max="16384" placeholder="Original" />
+            </label>
+          </div>
+
+          <label class="field" id="quality-wrap">
+            <span class="label">Quality <span id="quality-val">90</span>% (JPEG / JFIF / WebP / HEIC)</span>
+            <input id="quality" class="range" type="range" min="1" max="100" value="90" />
+          </label>
+
+          <label class="field" id="png-wrap" hidden>
+            <span class="label">PNG compression <span id="png-val">6</span> (0–9)</span>
+            <input id="png_compress" class="range" type="range" min="0" max="9" value="6" />
+          </label>
+
+          <button id="convert-btn" type="button" class="btn" disabled>
+            Convert &amp; download
+          </button>
+          <p id="status" class="status" role="status"></p>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <p>Files are processed in memory and sent back to you; they are not saved on disk.</p>
+      </footer>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>
